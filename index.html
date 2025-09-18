@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sage To-Do + Notes</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- external stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <!-- Left: To-do list -->
+    <div class="card" id="mainCard">
+      <header>
+        <h1>Sage To-Do</h1>
+        <p>Simple, soft, and focused — add tasks and track your day </p>
+      </header>
+
+      <div class="todo-top">
+        <div class="input">
+          <input id="taskInput" type="text" placeholder="Add a task (e.g. Study AWS module)" />
+        </div>
+        <button class="btn btn-add" id="addBtn">Add</button>
+      </div>
+
+      <ul id="taskList"></ul>
+
+      <div class="tips">Tip: click the box to mark done. Use the pink  to edit.</div>
+    </div>
+
+    <!-- Right: Note of the day, Focus, Remember -->
+    <div>
+      <div class="card note-card note-of-day">
+        <div class="small-head">
+          <strong style="color:var(--sage-dark);font-size:16px">Note of the Day</strong>
+          <span class="muted-pill">Daily vibe </span>
+        </div>
+        <textarea id="noteOfDay" class="note-area" placeholder="Write a short uplifting note or quote..."></textarea>
+        <div class="meta">
+          <button class="btn" id="saveNote" style="background:var(--accent);">Save Note</button>
+          <div style="flex:1"></div>
+          <button class="btn" id="clearNote" style="background:transparent;border:1px solid rgba(0,0,0,0.06)">Clear</button>
+        </div>
+      </div>
+
+      <div class="card note-card">
+        <div class="small-head">
+          <strong style="color:var(--sage-dark);font-size:15px">Focus</strong>
+          <span class="muted-pill">What matters most</span>
+        </div>
+        <input id="focusInput" type="text" placeholder="Today's main focus (e.g. AWS lab, revision)" />
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn" id="saveFocus" style="background:linear-gradient(180deg,var(--sage), var(--sage-dark));color:white">Save</button>
+          <button class="btn" id="clearFocus" style="background:transparent;border:1px solid rgba(0,0,0,0.06)">Clear</button>
+        </div>
+      </div>
+
+      <div class="card note-card">
+        <div class="small-head">
+          <strong style="color:var(--sage-dark);font-size:15px">Remember</strong>
+          <span class="muted-pill">Quick reminders</span>
+        </div>
+        <input id="rememberInput" type="text" placeholder="Quick reminder (e.g. submit assignment)" />
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn" id="saveRemember" style="background:linear-gradient(180deg,var(--sage), var(--sage-dark));color:white">Save</button>
+          <button class="btn" id="clearRemember" style="background:transparent;border:1px solid rgba(0,0,0,0.06)">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- external script -->
+  <script src="app.js"></script>
+</body>
+</html>
